@@ -40,7 +40,7 @@ modern = ["flet==0.86.5", "flet-desktop==0.86.5", "flet-charts==0.86.5"]
 test = [
     "pytest==9.2.0",
     "flet-charts==0.86.5",
-    "httpx>=0.28.1",
+    "httpx>=0.29.0",
     "pytest-timeout"
 ]
 build = [
