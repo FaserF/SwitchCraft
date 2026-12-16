@@ -13,6 +13,7 @@
         "esbuild": "0.28.2"
     },
     "overrides": {
-        "esbuild": "0.28.2"
+        "esbuild": "0.28.2",
+        "vite": "^7.3.1"
     }
 }
