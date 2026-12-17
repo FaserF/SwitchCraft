@@ -18,7 +18,7 @@ The **Library** is your local repository of packaged applications. It mirrors th
 
 SwitchCraft expects a standard structure:
 
-```
+```text
 /Repo-Root
   /Apps
     /Google Chrome
