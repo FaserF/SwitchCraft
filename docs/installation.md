@@ -51,12 +51,14 @@ Download the latest release from [GitHub Releases](https://github.com/FaserF/Swi
 ## Portable vs Installer
 
 ### Installer (`Setup.exe`)
+
 - ✅ Start menu shortcuts
 - ✅ Automatic updates
 - ✅ File associations
 - ❌ Requires admin rights
 
 ### Portable (`.exe`)
+
 - ✅ No installation required
 - ✅ Run from USB drive
 - ✅ Use in Windows Sandbox
@@ -78,6 +80,7 @@ Download the latest release from [GitHub Releases](https://github.com/FaserF/Swi
 The SwitchCraft uninstaller (`unins000.exe` in the install folder) supports standard Inno Setup flags and a custom cleanup flag.
 
 ### Factory Reset Uninstall
+
 To completely remove SwitchCraft, including all configuration, history, and addons, use the `/FULLCLEANUP` parameter.
 
 ```powershell
@@ -86,6 +89,7 @@ To completely remove SwitchCraft, including all configuration, history, and addo
 ```
 
 **What gets deleted?**
+
 - Installation Directory (`{app}`)
 - User Preferences Registry (`HKCU\Software\FaserF\SwitchCraft`)
 - Roaming AppData (`%APPDATA%\FaserF\SwitchCraft`)

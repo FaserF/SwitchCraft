@@ -5,6 +5,7 @@ SwitchCraft follows a strict versioning schema to ensure compatibility, easy ide
 ## Version Number Logic
 
 ### Base Format
+
 The core version number follows a calendar-based schema:
 
 ```
@@ -18,6 +19,7 @@ Year.Month.Release
 Example: `2026.1.5`
 
 ### Release Types (Suffixes)
+
 Depending on the build type (Stable, Beta, Development), suffixes are appended to the base version:
 
 | Release Type | Suffix Example | Full Version Example | Description |
@@ -42,11 +44,14 @@ Year.Month.Release.BuildNumber
 *   **BuildNumber**: Derived from the **GitHub Actions Run Number** (CI) or a local counter.
 
 ### Why this matters?
+
 Windows uses this 4-part version to decide if an installer is an "Upgrade".
+
 *   `2026.1.5.105` > `2026.1.5.100` -> Windows considers this a new version.
 *   Stable releases usually have `0` as the build number base, while Dev builds use the Run Number to ensure every CI build is "newer" than the previous one for testing, but "older" than the next Stable release if semver rules apply (though in Windows, `.100` is > `.0`, so Dev builds might appear "newer" than the *same* stable version. We handle this by bumping the `Release` number for Stable).
 
 ### Local Builds
+
 When building locally (using `scripts/build_release.ps1`), you can specify a custom build number to test upgrades:
 
 ```powershell
