@@ -5,6 +5,7 @@ SwitchCraft enables you to host your own instance of the application using **Doc
 ## 🚀 Quick Start
 
 ### 1. Build & Run
+
 You can build the image directly from the source:
 
 ```bash
@@ -27,20 +28,26 @@ Access the application at: `http://localhost:8080`
 The Docker container includes a full **User Management System**.
 
 ### Default Login
+
 - **Username:** `admin`
 - **Password:** `admin` (You should change this immediately in the Admin Panel)
 
 ### Multi-User Support
+
 The server supports multiple users with distinct roles (`admin` or `user`).
+
 - **Admins** have access to the `/admin` dashboard to manage users and server settings.
 - **Users** can access the application tools but cannot modify server settings or other users.
 
 ### Single Sign-On (SSO) Setup
+
 SwitchCraft supports OAuth2 login via **GitHub** and **Microsoft Entra ID (Office 365)**.
 To enable SSO, you must provide the following environment variables when running the Docker container.
 
 #### 1. Microsoft Entra ID (O365)
+
 Register an App in Azure AD -> App Registrations.
+
 *   **Redirect URI:** `http://<your-domain>:8080/oauth_callback/entra`
 *   **API Permissions:** `User.Read` (Delegated)
 
@@ -56,7 +63,9 @@ docker run -d ... \
 *Users logging in via Entra for the first time will be **automatically created** as normal users.*
 
 #### 2. GitHub
+
 Register an OAuth App in GitHub Developer Settings.
+
 *   **Callback URL:** `http://<your-domain>:8080/oauth_callback/github`
 
 ```bash
@@ -71,6 +80,7 @@ docker run -d ... \
 Access the dashboard at `http://localhost:8080/admin` (Link in Footer).
 
 ### Features
+
 1.  **User Management**:
     *   **List Users:** See all registered accounts (Local and SSO).
     *   **Add User:** Manually create accounts with passwords.

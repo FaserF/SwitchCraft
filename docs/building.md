@@ -49,16 +49,19 @@ pip install -e ".[dev]"
 ### 2. Build with PyInstaller
 
 **Modern Edition:**
+
 ```powershell
 pyinstaller switchcraft_modern.spec
 ```
 
 **Legacy Edition:**
+
 ```powershell
 pyinstaller switchcraft_legacy.spec
 ```
 
 **CLI Only:**
+
 ```powershell
 pyinstaller switchcraft_cli.spec
 ```
@@ -150,6 +153,7 @@ npm run build    # Production build
 ### PyInstaller Issues
 
 **"Module not found" errors:**
+
 ```powershell
 # Clean build directories
 Remove-Item -Recurse -Force build, dist
@@ -157,12 +161,14 @@ pyinstaller --clean switchcraft_modern.spec
 ```
 
 **Antivirus false positives:**
+
 - Add exclusions for the `build/` and `dist/` directories
 - Use a code signing certificate for production builds
 
 ### Flet Build Issues
 
 **Port already in use:**
+
 ```powershell
 # Kill existing Flet processes
 Get-Process -Name "flet*" | Stop-Process -Force

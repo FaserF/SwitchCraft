@@ -18,9 +18,11 @@ To enable SwitchCraft to upload packages directly to Microsoft Intune, you need 
 4. Search for and check the following permissions:
 
 ### Minimum Required (Intune Packaging)
+
    - `DeviceManagementApps.ReadWrite.All` - To create and upload apps to Intune
 
 ### Optional (Group Manager)
+
    - `Group.Read.All` or `Group.ReadWrite.All` - To browse and manage Entra ID groups
    - `User.Read.All` - To search for users when adding group members
    - `GroupMember.ReadWrite.All` - To add and remove group members
