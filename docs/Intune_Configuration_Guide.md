@@ -11,6 +11,7 @@ If you see error `-2016281112` in Intune for your OMA-URI settings, it is likely
 
 > [!IMPORTANT]
 > **Data Type Confusion**:
+>
 > - **In the Intune Portal**, you must select **"String"** (or sometimes labeled **"String (XML)"**) from the dropdown.
 > - **The Value** must be an **XML snippet** (e.g., `<enabled/>`), NOT a simple text string or number.
 >

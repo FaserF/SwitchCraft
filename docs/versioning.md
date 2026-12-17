@@ -8,7 +8,7 @@ SwitchCraft follows a strict versioning schema to ensure compatibility, easy ide
 
 The core version number follows a calendar-based schema:
 
-```
+```text
 Year.Month.Release
 ```
 
@@ -36,7 +36,7 @@ Windows executables and installers (`.exe`, `.msi`) require a strict 4-part nume
 
 SwitchCraft maps the semantic version to this 4-part numeric format as follows:
 
-```
+```text
 Year.Month.Release.BuildNumber
 ```
 
