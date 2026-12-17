@@ -1,4 +1,5 @@
 <!-- readme:header-start -->
+
 # SwitchCraft
 
 <!-- ha-marketplace:exclude-start -->
@@ -68,6 +69,7 @@ SwitchCraft is primarily designed for **Windows** environments. While the applic
 ## 🚀 Key Features
 
 ### 🔍 Analysis & Packaging
+
 - **Smart Installer Analysis**: Deep inspection of MSI, EXE (Inno Setup, NSIS, InstallShield), and custom wrappers.
 - **Intune Integration**: Automated creation of `.intunewin` packages and direct publication to Microsoft Intune.
 - **Exchange Online Mail Flow**: Visualize and test your Exchange Online mail flow directly from the dashboard. Track sent/received items and verify service health.
@@ -86,6 +88,7 @@ SwitchCraft is primarily designed for **Windows** environments. While the applic
 - **Script Upload**: Upload and manage PowerShell scripts for Intune deployment.
 
 ### 📦 Store & Deployment
+
 - **Winget Store Integration**: Search, analyze, and deploy applications from the official Microsoft repository.
 - **WingetCreate Manager**: Create and manage Winget manifests for publishing packages to the Microsoft repository.
 - **Auto-Update Support**: Built-in logic to handle application updates in enterprise environments.
@@ -94,6 +97,7 @@ SwitchCraft is primarily designed for **Windows** environments. While the applic
 - **macOS Packaging Wizard**: Create install.sh scripts and DMG/PKG packages for macOS deployment.
 
 ### 🛠️ Enterprise & Automation
+
 - **Enterprise Configuration**: Full support for Registry-based configuration via GPO or Intune OMA-URI.
 - **CLI Mode**: Headless operation for CI/CD pipelines and automation scripts with JSON output.
 - **Cloud Sync**: Sync your configuration and settings across devices using GitHub Gists.
@@ -102,17 +106,19 @@ SwitchCraft is primarily designed for **Windows** environments. While the applic
 - **Multi-Language Support**: Full English and German (Du-Form) interface with easy language switching.
 
 ### 🤖 AI Assistance
+
 - **Enhanced AI Helper**: Dynamic chat assistant for packaging guidance supporting Local AI, Gemini, and OpenAI.
 - **Context-Aware Responses**: AI understands your current installer context and provides relevant suggestions.
 - **Copy-to-Clipboard**: Easily copy AI responses and code snippets from the chat interface.
 
 ---
 
- ## 🤝 Contributing to the Community Database
+## 🤝 Contributing to the Community Database
 
  SwitchCraft maintains a crowdsourced database of silent switches to help everyone package apps faster.
 
  **How to contribute:**
+
  1. Go to the [Issues](https://github.com/FaserF/SwitchCraft/issues) tab.
  2. Click **New Issue**.
  3. Select **"Suggest a New Switch"**.
@@ -122,7 +128,7 @@ SwitchCraft is primarily designed for **Windows** environments. While the applic
 
  ---
 
- ## 📦 Release Artifacts & Variants
+## 📦 Release Artifacts & Variants
 
 SwitchCraft provides multiple editions to suit different environments.
 
@@ -155,6 +161,7 @@ SwitchCraft provides multiple editions to suit different environments.
 ## 🔧 Installation & Uninstallation
 
 ### Uninstall Options
+
 The uninstaller supports standard Inno Setup parameters including a special "Factory Reset" flag.
 
 | Parameter | Description |
@@ -163,6 +170,7 @@ The uninstaller supports standard Inno Setup parameters including a special "Fac
 | `/FULLCLEANUP` | **Factory Reset**: Removes **ALL** SwitchCraft data including Registry, AppData, Addons, and Secrets. |
 
 **Example (Complete Removal):**
+
 ```powershell
 # Run the uninstaller (found in the installation directory)
 unins000.exe /VERYSILENT /FULLCLEANUP
@@ -173,6 +181,7 @@ unins000.exe /VERYSILENT /FULLCLEANUP
 ## 🔧 Troubleshooting
 
 ### Crash Dumps & Logs
+
 If SwitchCraft encounters a startup error, it automatically saves a crash dump with detailed information.
 
 | Platform | Location |
@@ -291,61 +300,6 @@ For a private web instance with backend capabilities, use Docker:
    docker run -d -p 8080:8080 --name switchcraft-web switchcraft-web
    ```
 
-## 🤝 Contributing
-
-Open Source under the **MIT License**. PRs are welcome!
-
-1. Fork the repository
-2. Create your feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-## 📜 License
-
-MIT © 2025 FaserF
-
-## 🔗 Links
-
-- [GitHub Repository](https://github.com/FaserF/SwitchCraft)
-- [Release Downloads](https://github.com/FaserF/SwitchCraft/releases)
-- [Silent Install Database](https://silent.ls/)
-<!-- readme:custom-end -->
-
-<!-- readme:install-start -->
-## 📦 Installation
-
-```bash
-git clone https://github.com/FaserF/SwitchCraft.git
-cd SwitchCraft
-```
-<!-- readme:install-end -->
-
-<!-- readme:support-start -->
-## ❤️ Support This Project
-
-> I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
-
-<div align="center">
-
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-[![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
-
-</div>
-<!-- readme:support-end -->
-
-<!-- readme:footer-start -->
-## 🤖 Autonomous Agent Commands
-
-Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
-
-- `@faserf-hermes-agent review` — Request an on-demand automated code review.
-- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
-- `@faserf-hermes-agent help` — Display supported commands and capabilities.
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/SwitchCraft/issues).
 
 ## 📄 License
 

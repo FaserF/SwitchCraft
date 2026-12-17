@@ -10,10 +10,10 @@ code_review:
 releases:
   enabled: true
 permissions:
-  # admins: (optional — omit to auto-detect from repo owner + collaborator write/admin permissions)
-  # admins:
-  #   - FaserF
-  #   - Eidolf
+# admins: (optional — omit to auto-detect from repo owner + collaborator write/admin permissions)
+# admins:
+#   - FaserF
+#   - Eidolf
   allow_collaborators: true
   public_actions:
     - review
