@@ -4,6 +4,7 @@ Administrative templates for managing SwitchCraft settings via Group Policy (GPO
 
 > [!TIP]
 > **Having issues?** If you see error code **-2016281112** (Remediation Failed) in Intune:
+>
 > - **Multiple policies failed?** → See [Detailed Troubleshooting Guide](../INTUNE_ERROR_FIX.md)
 > - **General issues?** → See [GPO Troubleshooting Guide](../GPO_TROUBLESHOOTING.md)
 
@@ -251,7 +252,7 @@ foreach ($user in $users) {
     reg unload "HKU\$sid" 2>$null
 }
 
-```
+```text
 
 ## File Structure
 
@@ -265,4 +266,4 @@ PolicyDefinitions/
 │   └── SwitchCraft.adml  # German strings
 └── README.md             # This file
 
-```
+```text
