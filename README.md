@@ -19,7 +19,7 @@
 <!-- readme:custom-start -->
 <!-- readme:header-start -->
 
-# SwitchCraft
+## Overview
 
 <!-- ha-marketplace:exclude-start -->
 <!-- ha-marketplace:exclude-end -->
