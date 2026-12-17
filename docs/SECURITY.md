@@ -20,11 +20,14 @@ To ensure the integrity of the tool, SwitchCraft performs an **automatic securit
 ## ⚠️ Microsoft Defender & Conditional Access
 
 ### Attack Surface Reduction (ASR)
+
 Organizations implementing strict **Attack Surface Reduction (ASR)** rules may observe blocks when SwitchCraft attempts to:
+
 - **Analyze installers**: Requires reading file headers (PE/MSI analysis).
 - **Run External Tools**: `IntuneWinAppUtil.exe` is executed as a child process.
 
 **Common ASR Rules that may trigger:**
+
 - *Block executable files from running unless they meet a prevalence, age, or trusted list criterion*
 - *Block process creations originating from PSExec and WMI commands* (if utilizing remote features)
 
@@ -32,6 +35,7 @@ Organizations implementing strict **Attack Surface Reduction (ASR)** rules may o
 If you experience issues, consider adding path exclusions for `SwitchCraft.exe` and the `tools/IntuneWinAppUtil.exe` directory in your Endpoint Security settings.
 
 ### Conditional Access
+
 If your organization uses **Conditional Access** policies that restrict access to Microsoft Graph API (Intune) based on device compliance or specific locations, SwitchCraft might fail to upload apps.
 
 - **Device Compliance**: Ensure the machine running SwitchCraft is compliant.
@@ -57,19 +61,23 @@ To maximize security when analyzing unknown installers:
 **Important**: If you are using esbuild's `serve` feature directly (not through VitePress), be aware of a known security vulnerability.
 
 **The Issue:**
+
 - esbuild's development server sets `Access-Control-Allow-Origin: *` by default
 - This allows any website to send requests to your local development server and read responses
 - Malicious websites can steal your source code if you have the dev server running
 
 **Affected Scenarios:**
+
 - Using `esbuild.serve()` directly in build scripts
 - Running esbuild dev server on `localhost` or `127.0.0.1`
 - Having source maps enabled (exposes uncompiled source)
 
 **Mitigation:**
+
 1. **Never run esbuild serve in production** - Only use for local development
 2. **Use VitePress for documentation** - VitePress handles esbuild securely
 3. **Restrict CORS** - If you must use esbuild serve, configure it to only allow specific origins:
+
    ```javascript
    esbuild.serve({
      servedir: 'dist',
@@ -82,10 +90,12 @@ To maximize security when analyzing unknown installers:
      }
    })
    ```
+
 4. **Use a reverse proxy** - Configure nginx or similar to add proper CORS headers
 5. **Firewall protection** - Ensure your firewall blocks external access to the dev server port
 
 **Current Project Status:**
+
 - ✅ SwitchCraft uses **VitePress 1.6.4** for documentation
 - ✅ **esbuild 0.27.2** is used (CORS vulnerability fixed in 0.25.0+)
 - ✅ No direct esbuild serve usage in the codebase
@@ -93,5 +103,6 @@ To maximize security when analyzing unknown installers:
 - ⚠️ If you add custom build scripts using esbuild serve, follow the mitigation steps above
 
 **References:**
+
 - [esbuild CORS Issue](https://github.com/evanw/esbuild/issues/xxx)
 - [OWASP CORS Guide](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#cross-origin-resource-sharing)

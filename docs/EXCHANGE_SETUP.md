@@ -11,12 +11,14 @@ If you already created an App Registration for Intune, you can reuse it. Otherwi
 Exchange management features require specific **Application Permissions** in Microsoft Graph:
 
 ### Required Permissions
+
 - `MailboxSettings.ReadWrite` - **CRITICAL**: Required to view and set Out of Office (OOF) messages for any user.
 - `Mail.Read.All` - Required to search/list messages in any mailbox (Mail Flow Trace).
 - `User.ReadWrite.All` - Required to manage delegates for mailboxes.
 - `Directory.Read.All` - Required to resolve user identities.
 
 ### Optional Permissions
+
 - `Reports.Read.All` - Required if you use advanced mail traffic reporting (planned features).
 
 ## 3. Grant Admin Consent
@@ -26,6 +28,7 @@ After adding these permissions, remember to click **Grant admin consent for [You
 ## 4. Configuration
 
 Ensure the following values are entered in SwitchCraft **Settings**:
+
 1. **Tenant ID**
 2. **Client ID**
 3. **Client Secret**

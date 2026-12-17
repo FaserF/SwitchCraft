@@ -314,7 +314,6 @@ For a private web instance with backend capabilities, use Docker:
    docker run -d -p 8080:8080 --name switchcraft-web switchcraft-web
    ```
 
-
 <!-- readme:footer-end -->
 <!-- readme:custom-end -->
 
