@@ -32,6 +32,7 @@ To enable direct uploads, you must register an App in Azure AD (Entra ID) and pr
 > **Minimum Required API Permissions**: `DeviceManagementApps.ReadWrite.All`
 >
 > **For Group Manager**: Additional permissions required:
+>
 > - `Group.Read.All` or `Group.ReadWrite.All`
 > - `User.Read.All` (for user search)
 > - `GroupMember.ReadWrite.All` (for member management)

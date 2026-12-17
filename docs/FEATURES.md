@@ -145,7 +145,7 @@ If an installer is a wrapper (e.g. self-extracting ZIP), SwitchCraft automatical
 
 When no installer type is detected, SwitchCraft automatically tries these help arguments:
 
-```
+```text
 /?  --help  -h  /help  /h  -?  --info  -help  --usage  -V  --version  /info  -i  --silent  /silent
 ```
 
