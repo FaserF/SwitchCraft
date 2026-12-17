@@ -35,7 +35,6 @@
 <!-- readme:custom-start -->
 <img src="https://github.com/FaserF/SwitchCraft/raw/main/docs/public/screenshots/switchcraft_logo_with_Text.png" width="200" alt="SwitchCraft Logo">
 
-
 **SwitchCraft is your comprehensive packaging assistant for IT Professionals. It goes beyond simple switch identification to streamline your entire application packaging workflow.**
 
 <details>
@@ -316,9 +315,6 @@ For a private web instance with backend capabilities, use Docker:
    ```
 
 
-## 📄 License
-
-Distributed under the [MIT License](LICENSE).
 <!-- readme:footer-end -->
 <!-- readme:custom-end -->
 
