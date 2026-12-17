@@ -48,8 +48,8 @@ To enable SSO, you must provide the following environment variables when running
 
 Register an App in Azure AD -> App Registrations.
 
-*   **Redirect URI:** `http://<your-domain>:8080/oauth_callback/entra`
-*   **API Permissions:** `User.Read` (Delegated)
+-   **Redirect URI:** `http://<your-domain>:8080/oauth_callback/entra`
+-   **API Permissions:** `User.Read` (Delegated)
 
 ```bash
 docker run -d ... \
@@ -66,7 +66,7 @@ docker run -d ... \
 
 Register an OAuth App in GitHub Developer Settings.
 
-*   **Callback URL:** `http://<your-domain>:8080/oauth_callback/github`
+-   **Callback URL:** `http://<your-domain>:8080/oauth_callback/github`
 
 ```bash
 docker run -d ... \
@@ -82,15 +82,15 @@ Access the dashboard at `http://localhost:8080/admin` (Link in Footer).
 ### Features
 
 1.  **User Management**:
-    *   **List Users:** See all registered accounts (Local and SSO).
-    *   **Add User:** Manually create accounts with passwords.
-    *   **Delete User:** Remove accounts (except the root admin).
+    -   **List Users:** See all registered accounts (Local and SSO).
+    -   **Add User:** Manually create accounts with passwords.
+    -   **Delete User:** Remove accounts (except the root admin).
 2.  **Server Settings**:
-    *   **Demo Mode:** Switch app to Read-Only mode.
-    *   **Disable Auth:** Allow public access without login (Auto-Login as Guest/Admin).
+    -   **Demo Mode:** Switch app to Read-Only mode.
+    -   **Disable Auth:** Allow public access without login (Auto-Login as Guest/Admin).
 3.  **Security**:
-    *   **Change Password:** Update your own password.
-    *   **MFA / 2FA:** Setup Time-based OTP (Google Authenticator) enforcement.
+    -   **Change Password:** Update your own password.
+    -   **MFA / 2FA:** Setup Time-based OTP (Google Authenticator) enforcement.
 
 ## 💾 Persistence
 
@@ -104,14 +104,14 @@ To keep your users and settings safe, mount the `/root/.switchcraft` volume.
 
 ## 🌐 Web Architecture Notes
 
-*   **Session Storage:** Login sessions use secure, encrypted cookies valid for 24 hours.
-*   **Client Settings:** Currently, app preferences (Theme, etc.) are stored in the **Browser** (LocalStorage) to ensure fast load times. We are working on server-side roaming profiles for the next release.
-*   **File Access:** The web version runs in a sandbox. You cannot access the host filesystem directly. Use the Upload/Download features.
+-   **Session Storage:** Login sessions use secure, encrypted cookies valid for 24 hours.
+-   **Client Settings:** Currently, app preferences (Theme, etc.) are stored in the **Browser** (LocalStorage) to ensure fast load times. We are working on server-side roaming profiles for the next release.
+-   **File Access:** The web version runs in a sandbox. You cannot access the host filesystem directly. Use the Upload/Download features.
 
 ## 🛠 Troubleshooting
 
-*   **SSO Redirect Error?** Ensure `SC_BASE_URL` matches exactly the URL you access in the browser (including http/https and port).
-*   **Locked Out?**
-  *   `docker exec -it switchcraft sh`
-  *   Delete `server/users.json` to reset the database (recreating default admin).
-  *   Or manually edit `server/users.json` if you know JSON syntax.
+-   **SSO Redirect Error?** Ensure `SC_BASE_URL` matches exactly the URL you access in the browser (including http/https and port).
+-   **Locked Out?**
+- `docker exec -it switchcraft sh`
+- Delete `server/users.json` to reset the database (recreating default admin).
+- Or manually edit `server/users.json` if you know JSON syntax.
