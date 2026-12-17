@@ -1,45 +1,42 @@
-name: Feature Request
-description: Suggest an idea for this project
+name: 🚀 Feature Request
+description: Suggest an idea or enhancement for this project.
 title: "[Feature]: "
 labels: ["enhancement"]
-assignees: []
-
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your interest in improving SwitchCraft!
+        Feature proposals help shape future releases. Automated triage is managed by [faserf-hermes-agent[bot]](https://github.com/apps/faserf-hermes-agent).
 
   - type: textarea
-    id: pitch
+    id: problem
     attributes:
-      label: Is your feature request related to a problem?
-      description: A clear and concise description of what the problem is.
-      placeholder: I'm always frustrated when I have to manually copy...
+      label: Problem Statement
+      description: Is your feature request related to a specific problem or friction point?
+      placeholder: "I'm always frustrated when..."
     validations:
       required: true
 
   - type: textarea
     id: solution
     attributes:
-      label: Describe the solution you'd like
-      description: A clear and concise description of what you want to happen.
-      placeholder: I would like a button that automatically uploads to Intune...
+      label: Proposed Solution
+      description: Describe the solution you'd like to see implemented.
     validations:
       required: true
 
   - type: textarea
     id: alternatives
     attributes:
-      label: Describe alternatives you've considered
-      description: A clear and concise description of any alternative solutions or features you've considered.
+      label: Alternatives Considered
+      description: Any alternative solutions or workarounds you've considered.
     validations:
       required: false
 
   - type: textarea
-    id: context
+    id: additional_context
     attributes:
       label: Additional Context
-      description: Add any other context or screenshots about the feature request here.
+      description: Add any other context, mockups, or screenshots about the feature request here.
     validations:
       required: false

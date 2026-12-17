@@ -1,35 +1,57 @@
-name: Bug Report
-description: Create a report to help us improve SwitchCraft
+name: 🐛 Bug Report
+description: Create a report to help improve this project.
 title: "[Bug]: "
-labels: ["bug", "triage"]
-assignees: []
-
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this bug report!
-        Please fill out the sections below to help us verify and fix the issue.
+        Thanks for opening an issue! Automated triage and diagnostics are provided by [faserf-hermes-agent[bot]](https://github.com/apps/faserf-hermes-agent).
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / Release
+      description: Which version of this repository/component are you using? (e.g. v1.2.0, latest commit)
+      placeholder: "e.g. 1.2.0"
+    validations:
+      required: true
+
+  - type: input
+    id: env_version
+    attributes:
+      label: Environment Version (Home Assistant / Python / OS)
+      description: Applicable runtime environment details (e.g. Home Assistant 2026.11.2, Python 3.14, Ubuntu 24.04).
+      placeholder: "e.g. Home Assistant 2026.11.2"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: pre_release
+    attributes:
+      label: Release Channel
+      options:
+        - label: I am using a Beta or Pre-release version
+          required: false
 
   - type: textarea
     id: description
     attributes:
-      label: Bug Description
-      description: A clear and concise description of what the bug is.
-      placeholder: When I click on 'Analyze', the application crashes...
+      label: Describe the bug
+      description: A clear and concise description of what went wrong.
     validations:
       required: true
 
   - type: textarea
-    id: steps
+    id: reproduction
     attributes:
       label: Steps to Reproduce
       description: Steps to reproduce the behavior.
       placeholder: |
-        1. Open SwitchCraft
-        2. Drag and drop 'installer.exe'
-        3. Click on 'Universal Analysis'
-        4. See error...
+        1. Go to '...'
+        2. Click on '....'
+        3. Scroll down to '....'
+        4. See error
     validations:
       required: true
 
@@ -37,42 +59,25 @@ body:
     id: expected
     attributes:
       label: Expected Behavior
-      description: A clear and concise description of what you expected to happen.
-      placeholder: The silent switches should be displayed in the results panel.
-    validations:
-      required: true
-
-  - type: input
-    id: version
-    attributes:
-      label: SwitchCraft Version
-      description: Which version of SwitchCraft are you using? (e.g. v2025.12.1)
-      placeholder: v2025.12.x
-    validations:
-      required: true
-
-  - type: dropdown
-    id: os
-    attributes:
-      label: Operating System
-      description: What OS are you running SwitchCraft on?
-      options:
-        - Windows 11
-        - Windows 10
-        - Windows Server
-        - macOS
-        - Linux
-        - Other
+      description: What did you expect to happen instead?
     validations:
       required: true
 
   - type: textarea
     id: logs
     attributes:
-      label: Logs & Screenshots
-      description: |
-        Paste any relevant logs (enable Debug Mode via Settings or `--debug`) or drag and drop screenshots here.
-        If the installer analysis failed, please include the name/type of the installer.
+      label: Diagnostic Logs & Tracebacks
+      description: Paste relevant debug logs or stack traces here (enclosed in code blocks).
       render: shell
     validations:
       required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have checked existing issues and documentation for duplicates.
+          required: true
+        - label: I understand this project is maintained in free time by @FaserF with assistance from Hermes Fleet AI.
+          required: true
