@@ -44,22 +44,27 @@ Sensitive values like Client Secrets and PATs are stored in the Windows Credenti
 | `AIKey` | API Key for OpenAI or Gemini |
 
 ### Encrypted Registry Policies
+
 To deploy secrets via GPO, use the `_ENC` suffix and AES encryption (see [CLI Reference](./CLI_Reference.md#config)).
+
 - Example: `IntuneClientSecret_ENC`
 
 ## Setting Values via Command Line
 
 ### Enable Debug Mode
+
 ```powershell
 reg add "HKCU\Software\FaserF\SwitchCraft" /v DebugMode /t REG_DWORD /d 1 /f
 ```
 
 ### Set Update Channel to Beta
+
 ```powershell
 reg add "HKCU\Software\FaserF\SwitchCraft" /v UpdateChannel /t REG_SZ /d "beta" /f
 ```
 
 ### Disable Winget Integration
+
 ```powershell
 reg add "HKCU\Software\FaserF\SwitchCraft" /v EnableWinget /t REG_DWORD /d 0 /f
 ```

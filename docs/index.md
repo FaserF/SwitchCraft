@@ -9,48 +9,59 @@ hero:
     src: /screenshots/switchcraft_logo_with_Text.png
     alt: SwitchCraft Logo
   actions:
+
     - theme: brand
       text: Get Started
       link: /installation
+
     - theme: alt
       text: Download
       link: https://github.com/FaserF/SwitchCraft/releases/latest
+
     - theme: alt
       text: Try Web Demo
       link: https://faserf.github.io/SwitchCraft/demo/
+
     - theme: alt
       text: GPO / Registry
       link: /Registry
+
     - theme: alt
       text: Install App (PWA)
       link: /pwa_installation
 
 features:
+
   - icon: 🔍
     title: Smart Installer Analysis
     details: Detect 20+ installer frameworks (MSI, NSIS, Inno Setup, InstallShield, and more) with automatic silent switch discovery.
     link: /FEATURES
     linkText: Learn more
+
   - icon: 📦
     title: One-Click Intune Packaging
     details: Generate .intunewin packages, detection scripts, and upload directly to Microsoft Intune via Graph API.
     link: /INTUNE
     linkText: Intune Guide
+
   - icon: 🛒
     title: Winget Store Integration
     details: Search the Microsoft Winget catalog, analyze apps, and deploy to Intune with intelligent automation.
     link: /WINGET
     linkText: Winget Guide
+
   - icon: 🤖
     title: AI-Powered Assistance
     details: Get packaging guidance from integrated AI (Local/Ollama, OpenAI, or Google Gemini) for complex installers.
     link: /ADDONS
     linkText: Addon System
+
   - icon: ⚙️
     title: Enterprise Ready
     details: Full GPO (ADMX) and Intune OMA-URI support. Centrally manage settings across your organization.
     link: /Registry
     linkText: Registry & GPO
+
   - icon: 💻
     title: Powerful CLI
     details: Automate packaging workflows in CI/CD pipelines with JSON output and scriptable commands.
