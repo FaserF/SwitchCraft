@@ -108,7 +108,7 @@ SwitchCraft is primarily designed for **Windows** environments. While the applic
 
 ---
 
- ## 🤝 Contributing to the Community Database
+## 🤝 Contributing to the Community Database
 
  SwitchCraft maintains a crowdsourced database of silent switches to help everyone package apps faster.
 
@@ -122,7 +122,7 @@ SwitchCraft is primarily designed for **Windows** environments. While the applic
 
  ---
 
- ## 📦 Release Artifacts & Variants
+## 📦 Release Artifacts & Variants
 
 SwitchCraft provides multiple editions to suit different environments.
 
