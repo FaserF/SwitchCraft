@@ -1,5 +1,4 @@
 <!-- readme:header-start -->
-
 # SwitchCraft
 
 <!-- ha-marketplace:exclude-start -->
@@ -320,18 +319,15 @@ For a private web instance with backend capabilities, use Docker:
 <!-- readme:custom-end -->
 
 <!-- readme:install-start -->
-
 ## 📦 Installation
 
 ```bash
 git clone https://github.com/FaserF/SwitchCraft.git
 cd SwitchCraft
 ```
-
 <!-- readme:install-end -->
 
 <!-- readme:support-start -->
-
 ## ❤️ Support This Project
 
 > I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
@@ -345,7 +341,6 @@ cd SwitchCraft
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
-
 ## 🤖 Autonomous Agent Commands
 
 Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
