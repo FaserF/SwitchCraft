@@ -39,17 +39,21 @@ SwitchCraft CLI enables you to analyze installers, manage Intune packages, inter
 Analyze an installer file to detect silent switches and metadata.
 
 **Synopsis:**
+
 ```bash
 switchcraft analyze <FILEPATH> [--json]
 ```
 
 **Arguments:**
+
 - `FILEPATH` — Path to the installer file (MSI, EXE, DMG, PKG)
 
 **Options:**
+
 - `--json` — Output analysis results in JSON format
 
 **Examples:**
+
 ```bash
 # Analyze an MSI installer
 switchcraft analyze installer.msi
@@ -71,6 +75,7 @@ Returns product name, version, installer type, silent install/uninstall switches
 Manage SwitchCraft configuration values and secrets.
 
 **Synopsis:**
+
 ```bash
 switchcraft config <SUBCOMMAND> [OPTIONS]
 ```
@@ -86,6 +91,7 @@ switchcraft config get <KEY>
 ```
 
 **Example:**
+
 ```bash
 switchcraft config get Language
 switchcraft config get IntuneTenantId
@@ -100,6 +106,7 @@ switchcraft config set <KEY> <VALUE>
 ```
 
 **Example:**
+
 ```bash
 switchcraft config set Language de-DE
 switchcraft config set IntuneTenantId your-tenant-id
@@ -117,6 +124,7 @@ switchcraft config set-secret <KEY> [-v VALUE]
 If `-v` is not provided, the secret is prompted securely (hidden input).
 
 **Example:**
+
 ```bash
 # Prompted input (recommended)
 switchcraft config set-secret IntuneClientSecret
@@ -134,6 +142,7 @@ switchcraft config encrypt [--plaintext VALUE]
 ```
 
 **Example:**
+
 ```bash
 switchcraft config encrypt
 # Enter plaintext at prompt...
@@ -149,6 +158,7 @@ Interact with the Windows Package Manager (Winget).
 > **Note:** Requires the `winget` addon to be installed.
 
 **Synopsis:**
+
 ```bash
 switchcraft winget <SUBCOMMAND> [OPTIONS]
 ```
@@ -164,6 +174,7 @@ switchcraft winget search <QUERY>
 ```
 
 **Example:**
+
 ```bash
 switchcraft winget search "Visual Studio Code"
 switchcraft winget search chrome
@@ -178,9 +189,11 @@ switchcraft winget install <PKG_ID> [--scope user|machine]
 ```
 
 **Options:**
+
 - `--scope` — Install scope: `user` or `machine` (default: `machine`)
 
 **Example:**
+
 ```bash
 switchcraft winget install Microsoft.VisualStudioCode
 switchcraft winget install Google.Chrome --scope user
@@ -195,6 +208,7 @@ switchcraft winget info <PKG_ID> [--json]
 ```
 
 **Example:**
+
 ```bash
 switchcraft winget info Mozilla.Firefox
 switchcraft winget info 7zip.7zip --json
@@ -215,6 +229,7 @@ switchcraft winget list-installed [--json]
 Intune packaging and upload tools.
 
 **Synopsis:**
+
 ```bash
 switchcraft intune <SUBCOMMAND> [OPTIONS]
 ```
@@ -240,11 +255,13 @@ switchcraft intune package <SETUP_FILE> -o <OUTPUT> -s <SOURCE> [--quiet|--verbo
 ```
 
 **Options:**
+
 - `-o, --output` — Output folder for the package (required)
 - `-s, --source` — Source folder containing the installer (required)
 - `--quiet/--verbose` — Control tool output verbosity (default: quiet)
 
 **Example:**
+
 ```bash
 switchcraft intune package setup.exe -o dist -s .
 switchcraft intune package installer.msi -o C:\Packages -s C:\Source --verbose
@@ -261,6 +278,7 @@ switchcraft intune upload <INTUNEWIN> --name <NAME> --publisher <PUB> \
 
 **Prerequisites:**
 Configure credentials first:
+
 ```bash
 switchcraft config set IntuneTenantId <your-tenant-id>
 switchcraft config set IntuneClientId <your-client-id>
@@ -268,6 +286,7 @@ switchcraft config set-secret IntuneClientSecret
 ```
 
 **Options:**
+
 - `--name` — App display name (required)
 - `--publisher` — App publisher (required)
 - `--install-cmd` — Install command line (required)
@@ -275,6 +294,7 @@ switchcraft config set-secret IntuneClientSecret
 - `--description` — App description (optional)
 
 **Example:**
+
 ```bash
 switchcraft intune upload myapp.intunewin \
     --name "My Application" \
@@ -291,6 +311,7 @@ switchcraft intune upload myapp.intunewin \
 Manage SwitchCraft extension addons.
 
 **Synopsis:**
+
 ```bash
 switchcraft addons <SUBCOMMAND>
 ```
@@ -314,12 +335,14 @@ switchcraft addons install <ADDON_ID>
 ```
 
 **Available Addon IDs:**
+
 - `advanced` — Advanced analyzer features
 - `winget` — Winget integration
 - `ai` — AI-powered assistance
 - `all` — Install all addons
 
 **Example:**
+
 ```bash
 switchcraft addons install winget
 switchcraft addons install all
@@ -332,6 +355,7 @@ switchcraft addons install all
 Manage session logging.
 
 **Synopsis:**
+
 ```bash
 switchcraft logs <SUBCOMMAND>
 ```
@@ -347,9 +371,11 @@ switchcraft logs export [-o OUTPUT]
 ```
 
 **Options:**
+
 - `-o, --output` — Output file path (default: `switchcraft_session.log`)
 
 **Example:**
+
 ```bash
 switchcraft logs export
 switchcraft logs export -o debug_session.log
@@ -362,6 +388,7 @@ switchcraft logs export -o debug_session.log
 Manage analysis history.
 
 **Synopsis:**
+
 ```bash
 switchcraft history <SUBCOMMAND> [OPTIONS]
 ```
@@ -377,10 +404,12 @@ switchcraft history list [--json] [-n LIMIT]
 ```
 
 **Options:**
+
 - `--json` — Output in JSON format
 - `-n, --limit` — Number of entries to show (default: 20)
 
 **Example:**
+
 ```bash
 switchcraft history list
 switchcraft history list -n 50 --json
@@ -405,6 +434,7 @@ switchcraft history export -o <OUTPUT>
 ```
 
 **Example:**
+
 ```bash
 switchcraft history export -o history_backup.json
 ```
@@ -416,6 +446,7 @@ switchcraft history export -o history_backup.json
 Test Intune detection rules locally before deployment.
 
 **Synopsis:**
+
 ```bash
 switchcraft detection test --type <TYPE> [OPTIONS]
 ```
@@ -432,6 +463,7 @@ switchcraft detection test --type registry \
 ```
 
 **Example:**
+
 ```bash
 switchcraft detection test --type registry \
     --key "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion" \
@@ -452,6 +484,7 @@ switchcraft detection test --type msi --product-code <GUID>
 ```
 
 **Example:**
+
 ```bash
 switchcraft detection test --type msi \
     --product-code "{12345678-1234-1234-1234-123456789012}"
@@ -467,9 +500,11 @@ switchcraft detection test --type file \
 ```
 
 **Options:**
+
 - `--operator` — Version comparison operator (default: `ge`)
 
 **Example:**
+
 ```bash
 switchcraft detection test --type file --path "C:\Program Files\MyApp\app.exe"
 
@@ -488,6 +523,7 @@ switchcraft detection test --type script --script <SCRIPT_FILE>
 ```
 
 **Example:**
+
 ```bash
 switchcraft detection test --type script --script detection.ps1
 ```
@@ -500,6 +536,7 @@ Manage Entra ID (Azure AD) groups via Microsoft Graph API.
 
 **Prerequisites:**
 Configure Graph API credentials:
+
 ```bash
 switchcraft config set IntuneTenantId <tenant>
 switchcraft config set IntuneClientId <client>
@@ -507,6 +544,7 @@ switchcraft config set-secret IntuneClientSecret
 ```
 
 **Synopsis:**
+
 ```bash
 switchcraft groups <SUBCOMMAND> [OPTIONS]
 ```
@@ -522,6 +560,7 @@ switchcraft groups list [-s SEARCH] [--json]
 ```
 
 **Example:**
+
 ```bash
 switchcraft groups list
 switchcraft groups list -s "IT Department"
@@ -537,6 +576,7 @@ switchcraft groups create -n <NAME> [-d DESCRIPTION] [--type security|m365]
 ```
 
 **Example:**
+
 ```bash
 switchcraft groups create -n "App Testers" -d "Beta testing group"
 switchcraft groups create -n "Project Team" --type m365
@@ -586,6 +626,7 @@ Exchange Online management via Microsoft Graph API.
 Same as `groups` — requires Graph API credentials.
 
 **Synopsis:**
+
 ```bash
 switchcraft exchange <SUBCOMMAND> [OPTIONS]
 ```
@@ -606,6 +647,7 @@ switchcraft exchange oof set -u <USER> --disabled
 ```
 
 **Example:**
+
 ```bash
 switchcraft exchange oof get -u john@contoso.com
 switchcraft exchange oof set -u john@contoso.com --enabled -m "On vacation until Monday"
@@ -628,6 +670,7 @@ switchcraft exchange mail-search -u <USER> [-q QUERY] [--json]
 ```
 
 **Example:**
+
 ```bash
 switchcraft exchange mail-search -u john@contoso.com -q "project update"
 ```
@@ -639,6 +682,7 @@ switchcraft exchange mail-search -u john@contoso.com -q "project update"
 Manage deployment stacks for batch installations.
 
 **Synopsis:**
+
 ```bash
 switchcraft stacks <SUBCOMMAND> [OPTIONS]
 ```
@@ -662,6 +706,7 @@ switchcraft stacks create -n <NAME>
 ```
 
 **Example:**
+
 ```bash
 switchcraft stacks create -n "Developer Workstation"
 ```
@@ -683,6 +728,7 @@ switchcraft stacks add -n <STACK_NAME> -i <ITEM>
 ```
 
 **Example:**
+
 ```bash
 switchcraft stacks add -n "Developer Workstation" -i "Microsoft.VisualStudioCode"
 switchcraft stacks add -n "Developer Workstation" -i "Git.Git"
@@ -706,9 +752,11 @@ switchcraft stacks deploy -n <NAME> [--dry-run]
 ```
 
 **Options:**
+
 - `--dry-run` — Show what would be installed without actually installing
 
 **Example:**
+
 ```bash
 # Preview deployment
 switchcraft stacks deploy -n "Developer Workstation" --dry-run
@@ -724,6 +772,7 @@ switchcraft stacks deploy -n "Developer Workstation"
 Manage the local `.intunewin` package library.
 
 **Synopsis:**
+
 ```bash
 switchcraft library <SUBCOMMAND> [OPTIONS]
 ```
@@ -739,9 +788,11 @@ switchcraft library scan [-d DIRECTORY]... [--json]
 ```
 
 **Options:**
+
 - `-d, --dirs` — Directories to scan (default: Downloads, Desktop)
 
 **Example:**
+
 ```bash
 switchcraft library scan
 switchcraft library scan -d "C:\Packages" -d "D:\IntuneApps"
@@ -757,6 +808,7 @@ switchcraft library info <INTUNEWIN_FILE> [--json]
 ```
 
 **Example:**
+
 ```bash
 switchcraft library info myapp.intunewin
 switchcraft library info C:\Packages\app.intunewin --json

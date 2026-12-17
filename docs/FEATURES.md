@@ -3,12 +3,15 @@
 ## 🕵️ Analysis & Packaging
 
 ### Universal Analysis
+
 Analyze any installer file to discover:
+
 - **Silent Switches**: Automatically detects `/qn`, `/S`, `/VERYSILENT`, and vendor-specific flags.
 - **Installer Type**: Identifies MSI, NSIS, Inno Setup, InstallShield, WiX, Squirrel, and 20+ others.
 - **Metadata**: Extracts Product Name, Version, Manufacturer, and Architecture directly from the binary.
 
 ### Intune Integration
+
 - **One-Click Packaging**: Converts any Setup.exe/MSI into a ready-to-deploy `.intunewin` file.
 - **Direct Upload**: Uploads apps directly to your Intune tenant via Microsoft Graph API.
 - **Store Browser**: View your existing Intune apps, assignments, and icons in a modern gallery view.
@@ -17,30 +20,38 @@ Analyze any installer file to discover:
 ## 🚀 Deployment & Store
 
 ### Winget Integration
+
 - **Search & Deploy**: Access thousands of apps from the Microsoft Winget repository.
 - **WingetCreate GUI**: A graphical interface to create and submit new manifests to the Winget repo.
 - **Auto-Update Logic**: Generate update-aware installation scripts.
 
 ### MacOS Support
+
 - **Cross-Platform**: Generate macOS installation scripts (`install.sh`) and standard packages (DMG/PKG).
 - **Notarization Checks**: Inspect package signatures and entitlements.
 
 ## 🏢 Enterprise Features
 
 ### Cloud Sync (GitHub)
+
 Sync your configuration across devices using private GitHub Gists.
+
 - **Settings**: Theme, Language, default paths.
 - **Secrets**: API Keys (Encrypted).
 - **History**: Recent analysis history.
 - **Login**: Secure OAuth login with GitHub.
 
 ### Factory Reset
+
 Completely wipe the application state to fix corruption or remove sensitive data.
+
 - **Command**: `unins000.exe /FULLCLEANUP` or `SwitchCraft.exe --factory-reset`.
 - **Scope**: Deletes Registry keys, AppData, Addons, and Credential Manager secrets.
 
 ### AI Assistance (Addon)
+
 Get intelligent packaging advice from:
+
 - **Local AI**: Runs offline using Ollama/Llama.
 - **OpenAI / Gemini**: Cloud-based assistance for complex scenarios.
 - **Context Aware**: The AI knows which file you are analyzing and suggests specific fixes.
@@ -58,12 +69,15 @@ Get intelligent packaging advice from:
 | **Electron (Squirrel)** | 80% |
 
 ## 📦 Archive Extraction
+
 If an installer is a wrapper (e.g. self-extracting ZIP), SwitchCraft automatically:
+
 1. Extracts the contents to a temp folder.
 2. Scans for nested MSIs or Setup files.
 3. Suggests the correct nested command line.
 
 ## 🎨 Modern UI
+
 - **Flet-Based**: Built on Flutter for a fast, responsive native experience.
 - **Dark Mode**: Fully themed for modern workflows.
 - **Notifications**: Integrated notification center for background tasks.
@@ -152,6 +166,7 @@ If no silent switches are found for the main EXE, SwitchCraft will:
 ### Silent Installation Disabled Detection
 
 SwitchCraft can detect when developers have **intentionally disabled** silent installation:
+
 - Binary flags like `SilentModeDisabled`, `RequireGUI`
 - Help text indicating "silent mode not supported"
 
@@ -160,12 +175,14 @@ SwitchCraft can detect when developers have **intentionally disabled** silent in
 The Modern UI (Flet-based) includes several enhancements over the Legacy version:
 
 ### Navigation & Organization
+
 - **Category-Based Sidebar**: Organized into Dashboard, Apps & Devices, Tools, and System categories
 - **Home View**: Quick access to common actions and recent items
 - **Dashboard**: Statistics, charts, and activity overview
 - **Library**: Personal collection with folder management and search
 
 ### Intune Management
+
 - **Intune Store Browser**: Browse all your Intune applications with:
   - Application logos and metadata
   - Assignment information
@@ -180,12 +197,14 @@ The Modern UI (Flet-based) includes several enhancements over the Legacy version
 - **Stack Manager**: Organize applications into deployment stacks
 
 ### Advanced Tools
+
 - **Detection Tester**: Test detection rules (Registry, File, MSI) locally before uploading
 - **WingetCreate Manager**: Create and manage Winget manifests with GitHub integration
 - **macOS Wizard**: Generate install.sh scripts and create DMG/PKG packages
 - **Script Upload**: Upload and manage PowerShell scripts for Intune
 
 ### User Experience
+
 - **Notification Center**: In-app notification drawer with read/unread status
   - Desktop notifications for important events
   - Notification bell icon with unread count badge

@@ -21,7 +21,9 @@ SwitchCraft supports extensive configuration via the GUI or Registry/GPO for ent
 > **Critical**: Ensure you use the **String (XML)** Data Type for all ADMX-backed policies.
 
 ### Intune API Access
+
 To enable direct uploads, you must register an App in Azure AD (Entra ID) and provide the credentials in Settings:
+
 -   **Tenant ID**
 -   **Client ID**
 -   **Client Secret**
@@ -35,26 +37,33 @@ To enable direct uploads, you must register an App in Azure AD (Entra ID) and pr
 > - `GroupMember.ReadWrite.All` (for member management)
 
 ### Intune Test Groups
+
 You can configure **Test Groups** in Settings. When enabled, newly uploaded apps will be automatically assigned to these groups (Intent: *Available* or *Required*).
+
 -   Add groups by **Name** and **Object ID** (GUID).
 
 ### External Tools
+
 -   **IntuneWinAppUtil Path**: SwitchCraft attempts to download the Content Prep Tool automatically. You can specify a custom path in settings if you use a specific version.
 
 ### Script Signing
+
 Enforce code signing on all generated scripts for AppLocker/WDAC compliance:
+
 -   **Enable Signing**: Toggles the signing step.
 -   **Certificate Path**: Path to a `.pfx` file. If left empty, SwitchCraft attempts to find a valid Code Signing certificate in your User/Machine certificate store.
 
 ## 📦 Intune Utility
 
 Even without the automation, you can use the **Intune Utility** tab to:
+
 - Manually create `.intunewin` packages from any folder.
 - Generate Install/Uninstall PowerShell scripts from templates.
 
 ## 🛒 Intune Store Browser
 
 The **Intune Store** view (Modern UI only) allows you to:
+
 - Browse all your Intune applications with logo display
 - View detailed metadata (ID, Publisher, Created Date, App Type)
 - See group assignments (Required, Available, Uninstall)
@@ -143,6 +152,7 @@ The group will be created as a Security group by default.
 ### Integration with Intune
 
 Groups created or managed in the Group Manager can be used for:
+
 - **Intune App Assignments**: Assign apps to groups created in Group Manager
 - **Test Groups**: Configure in Settings → Intune → Test Groups for automatic assignment
 - **Deployment Stacks**: Use groups with Stack Manager for batch deployments
@@ -175,6 +185,7 @@ The **Stack Manager** (Modern UI only) allows you to organize multiple applicati
 ### Stack Storage
 
 Stacks are stored locally in `data/stacks.json` and persist between sessions. You can:
+
 - Create multiple stacks for different deployment scenarios
 - Reuse stacks for repeated deployments
 - Organize apps by department, function, or project

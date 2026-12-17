@@ -51,11 +51,13 @@ If you see error code **-2016281112** for your SwitchCraft policies in Intune, t
 #### Step 1: Verify ADMX Installation
 
 Check if the ADMX ingestion policy is successful:
+
 - Go to Intune Portal → Devices → Configuration Profiles
 - Find the profile containing the ADMX ingestion policy
 - Verify status is "Succeeded" (not "Error")
 
 If it shows "Error":
+
 1. Re-upload the ADMX file content
 2. Ensure the entire file is copied (including XML header)
 3. Verify no special characters were corrupted during copy-paste
@@ -63,6 +65,7 @@ If it shows "Error":
 #### Step 2: Check Data Types
 
 For each policy showing error -2016281112:
+
 1. Open the policy configuration in Intune
 2. Verify **Data Type** is set to **"String"** (NOT "Integer" or "Boolean")
 3. If wrong, delete and recreate the policy with correct Data Type
@@ -85,6 +88,7 @@ Compare your OMA-URI paths with the reference table:
 | AI Provider | `./User/Vendor/MSFT/Policy/Config/switchcraft~Policy~FaserF~SwitchCraft~Enforced~AI_Enf/AIProvider_Enf` |
 
 **Important Notes:**
+
 - Use `~` (tilde) to separate namespace parts, NOT `/` (slash)
 - Category names end with `_Enf` (e.g., `General_Enf`, `Intune_Enf`)
 - Policy names end with `_Enf` (e.g., `DebugMode_Enf`, `CompanyName_Enf`)
@@ -94,21 +98,26 @@ Compare your OMA-URI paths with the reference table:
 Verify the XML structure matches the expected format:
 
 **For Boolean Policies (Enable/Disable):**
+
 ```xml
 <enabled/>
 ```
+
 or
+
 ```xml
 <disabled/>
 ```
 
 **For Policies with Data:**
+
 ```xml
 <enabled/>
 <data id="CompanyNameBox" value="Your Company Name"/>
 ```
 
 **Element IDs must match the ADMX file:**
+
 - `CompanyNameBox` (not `CompanyName` or `CompanyName_Enf`)
 - `GraphTenantIdBox` (not `GraphTenantId` or `TenantId`)
 - `UpdateChannelDropdown` (not `UpdateChannel` or `Channel`)
@@ -117,17 +126,21 @@ or
 #### Step 5: Test on Device
 
 1. **Sync Policy**: On the target device, run:
+
    ```powershell
    gpupdate /force
    ```
+
    Or trigger a sync from Intune Portal → Devices → [Device] → Sync
 
 2. **Check Registry**: Verify the policy was applied:
+
    ```powershell
    Get-ItemProperty -Path "HKCU:\Software\Policies\FaserF\SwitchCraft" -ErrorAction SilentlyContinue
    ```
 
 3. **Check Event Logs**: Look for Group Policy errors:
+
    ```powershell
    Get-WinEvent -LogName "Microsoft-Windows-User Device Registration/Admin" | Where-Object {$_.LevelDisplayName -eq "Error"}
    ```

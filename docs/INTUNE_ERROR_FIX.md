@@ -7,6 +7,7 @@ All SwitchCraft policies show error code **-2016281112** (Remediation Failed), w
 ## Quick Diagnosis
 
 If you see this error list:
+
 ```text
 SignScripts_Enf          → Error -2016281112
 UpdateChannel_Enf        → Error -2016281112
@@ -20,6 +21,7 @@ GraphClientSecret_Enf    → Error -2016281112
 ```
 
 But:
+
 ```text
 SwitchCraftPolicy (ADMX Install) → Succeeded ✅
 ```
@@ -33,6 +35,7 @@ Then the problem is **NOT** the ADMX installation, but the **individual policy c
 **Problem**: In Intune, the Data Type was set to "Integer", "Boolean", or "String (Integer)" instead of "String".
 
 **Solution**:
+
 1. Open each failed policy in Intune
 2. Check the **Data Type** - it MUST be **"String"** (sometimes also labeled "String (XML)")
 3. If incorrect: **Delete the policy completely** and recreate it with Data Type **"String"**
@@ -46,19 +49,24 @@ Then the problem is **NOT** the ADMX installation, but the **individual policy c
 **Correct XML Formats**:
 
 #### For Boolean Policies (Enable/Disable):
+
 ```xml
 <enabled/>
 ```
+
 or
+
 ```xml
 <disabled/>
 ```
 
 **Examples**:
+
 - `SignScripts_Enf` → `<enabled/>`
 - `EnableWinget_Enf` → `<enabled/>`
 
 #### For Policies with Values:
+
 ```xml
 <enabled/>
 <data id="[ELEMENT_ID]" value="[VALUE]"/>
@@ -79,6 +87,7 @@ or
 | `AIProvider_Enf` | `AIProviderDropdown` |
 
 **Incorrect Examples** (will NOT work):
+
 - ❌ `<data id="UpdateChannel" value="stable"/>` → Wrong! Must be `UpdateChannelDropdown`
 - ❌ `<data id="CompanyName" value="Acme"/>` → Wrong! Must be `CompanyNameBox`
 - ❌ `<data id="GraphTenantId" value="..."/>` → Wrong! Must be `GraphTenantIdBox`
@@ -146,6 +155,7 @@ or
 | `GraphClientSecret_Enf` | `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~Intune_Enf/GraphClientSecret_Enf` |
 
 **IMPORTANT Rules**:
+
 - Use `~` (tilde) to separate namespace parts, NOT `/` (slash)
 - Category names end with `_Enf` (e.g., `General_Enf`, `Intune_Enf`, `Security_Enf`)
 - Policy names end with `_Enf` (e.g., `SignScripts_Enf`, `CompanyName_Enf`)
@@ -190,16 +200,19 @@ For each policy with a value (not just Enable/Disable):
    - There are no typos
 
 **Example for `GraphTenantId_Enf`**:
+
 ```xml
 <enabled/>
 <data id="GraphTenantIdBox" value="00000000-0000-0000-0000-000000000000"/>
 ```
 
 **NOT**:
+
 ```xml
 <enabled/>
 <data id="GraphTenantId" value="00000000-0000-0000-0000-000000000000"/>
 ```
+
 (Missing `Box` at the end!)
 
 ### Step 3: Check the OMA-URI Path
@@ -207,6 +220,7 @@ For each policy with a value (not just Enable/Disable):
 Compare each OMA-URI path character by character with the table above.
 
 **Common Errors**:
+
 - ❌ Using `/` instead of `~`
 - ❌ Forgetting `_Enf` at the end
 - ❌ Wrong category name (e.g., `General` instead of `General_Enf`)
@@ -214,17 +228,21 @@ Compare each OMA-URI path character by character with the table above.
 ### Step 4: Test on a Device
 
 1. **Trigger Sync**: On the test device:
+
    ```powershell
    gpupdate /force
    ```
+
    Or: Intune Portal → Devices → [Device] → Sync
 
 2. **Check Registry**:
+
    ```powershell
    Get-ItemProperty -Path "HKCU:\Software\Policies\FaserF\SwitchCraft" -ErrorAction SilentlyContinue
    ```
 
 3. **Check Event Logs**:
+
    ```powershell
    Get-WinEvent -LogName "Microsoft-Windows-User Device Registration/Admin" -MaxEvents 50 |
        Where-Object {$_.LevelDisplayName -eq "Error"} |
@@ -236,46 +254,55 @@ Compare each OMA-URI path character by character with the table above.
 Here is a complete, correct configuration for all failed policies:
 
 ### 1. SignScripts_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~Security_Enf/SignScripts_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/>`
 
 ### 2. UpdateChannel_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~Updates_Enf/UpdateChannel_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/><data id="UpdateChannelDropdown" value="stable"/>`
 
 ### 3. EnableWinget_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~General_Enf/EnableWinget_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/>`
 
 ### 4. AIProvider_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~AI_Enf/AIProvider_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/><data id="AIProviderDropdown" value="local"/>`
 
 ### 5. GraphTenantId_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~Intune_Enf/GraphTenantId_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/><data id="GraphTenantIdBox" value="YOUR-TENANT-ID"/>`
 
 ### 6. CompanyName_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~General_Enf/CompanyName_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/><data id="CompanyNameBox" value="Your Company Name"/>`
 
 ### 7. GraphClientId_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~Intune_Enf/GraphClientId_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/><data id="GraphClientIdBox" value="YOUR-CLIENT-ID"/>`
 
 ### 8. IntuneTestGroups_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~Intune_Enf/IntuneTestGroups_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/><data id="IntuneTestGroupsBox" value="GroupID1,GroupID2"/>`
 
 ### 9. GraphClientSecret_Enf
+
 - **OMA-URI**: `./User/Vendor/MSFT/Policy/Config/SwitchCraft~Policy~FaserF~SwitchCraft~SwitchCraft~Enforced~Intune_Enf/GraphClientSecret_Enf`
 - **Data Type**: `String`
 - **Value**: `<enabled/><data id="GraphClientSecretBox" value="YOUR-CLIENT-SECRET"/>`
