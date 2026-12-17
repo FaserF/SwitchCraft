@@ -195,7 +195,9 @@ SwitchCraft stores data in the following locations. This is useful for backup, c
 | **Secrets** | System Keyring (libsecret/Keychain) | API keys stored securely |
 
 ### Factory Reset
+
 To completely remove all SwitchCraft data, use **Settings → Factory Reset** which:
+
 1. Deletes the Registry key at `HKCU\Software\FaserF\SwitchCraft`.
 2. Removes all secrets from the system keyring.
 3. Deletes the data folder at `%APPDATA%\FaserF\SwitchCraft` (Logs, History, Cache).
@@ -208,6 +210,7 @@ When reporting issues, please attach the crash dump file to help with debugging.
 Full documentation is available at [SwitchCraft Docs](https://faserf.github.io/SwitchCraft/).
 
 Key topics:
+
 - [Installation Guide](/docs/installation.md)
 - [Feature Overview](/docs/FEATURES.md)
 - [Intune Integration](/docs/INTUNE.md)
@@ -217,22 +220,28 @@ Key topics:
 - [FAQ](/docs/faq.md)
 
 ## 🛠️ Building from Source
+
 SwitchCraft includes helper scripts to easily build release executables for your platform.
 
 ### Windows
+
 Run the PowerShell script to install dependencies and build the EXE:
+
 ```powershell
 .\scripts\build_release.ps1
 ```
+
 The executable will be placed in your `Downloads` folder.
 
 ### Linux / macOS
+
 Run the shell script:
+
 ```bash
 ./scripts/build_release.sh
 ```
-The binary will be placed in your `Downloads` folder.
 
+The binary will be placed in your `Downloads` folder.
 
 ## 🌐 Web Demo
 
@@ -241,7 +250,9 @@ Try the **SwitchCraft Web Demo** directly in your browser without installation:
 [**👉 Launch Web Demo**](https://faserf.github.io/SwitchCraft/demo/)
 
 ### ⚠️ Limitations (Web Demo)
+
 The Web Demo runs entirely in your browser via Pyodide (WASM). Due to browser security sandboxing:
+
 - **No System Access**: Cannot access your local file system, Registry, or PowerShell.
 - **UI Preview Only**: Designed to demonstrate the user interface and basic logic.
 - **No Intune/Winget**: Enterprise management features are disabled.
@@ -249,14 +260,17 @@ The Web Demo runs entirely in your browser via Pyodide (WASM). Due to browser se
 For full functionality, please download the Windows desktop application.
 
 ### Docker (Self-Hosted)
+
 For a private web instance with backend capabilities, use Docker:
 
 1. **Build the Image**:
+
    ```powershell
    .\scripts\build_web.ps1
    ```
 
 2. **Run the Container**:
+
    ```bash
    docker run -d -p 8080:8080 --name switchcraft-web switchcraft-web
    ```
@@ -272,9 +286,11 @@ Open Source under the **MIT License**. PRs are welcome!
 5. Open a Pull Request
 
 ## 📜 License
+
 MIT © 2025 FaserF
 
 ## 🔗 Links
+
 - [GitHub Repository](https://github.com/FaserF/SwitchCraft)
 - [Release Downloads](https://github.com/FaserF/SwitchCraft/releases)
 - [Silent Install Database](https://silent.ls/)
