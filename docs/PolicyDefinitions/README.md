@@ -41,6 +41,7 @@ Administrative templates for managing SwitchCraft settings via Group Policy (GPO
 ### Microsoft Intune
 
 Method 1: **Settings Catalog** (Recommended for new policies)
+
 1. Create a new Configuration Profile → Settings Catalog
 2. Search for the registry path: `HKCU\Software\FaserF\SwitchCraft`
 3. Add values manually matching the table above.
@@ -56,6 +57,7 @@ SwitchCraft fully supports Intune's custom OMA-URI policies that target the `Sof
 > **NEVER** use "Integer" or "Boolean", even if the setting logically represents a number or switch. The value field MUST contain the XML payload defined below.
 
 **Step 1: Ingest ADMX**
+
 - OMA-URI: `./Device/Vendor/MSFT/Policy/ConfigOperations/ADMXInstall/switchcraft/Policy/SwitchCraftPolicy`
 - Data Type: **String**
 - Value: Copy contents of `SwitchCraft.admx`
@@ -234,7 +236,9 @@ This ensures that Policies managed by your organization (via Intune/GPO) always 
 ## PowerShell Deployment
 
 ```powershell
+
 # Enable Debug Mode for all users (requires admin)
+
 $users = Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList" |
          ForEach-Object { $_.GetValue("ProfileImagePath") }
 
@@ -246,11 +250,13 @@ foreach ($user in $users) {
     reg add "HKU\$sid\Software\FaserF\SwitchCraft" /v DebugMode /t REG_DWORD /d 1 /f
     reg unload "HKU\$sid" 2>$null
 }
+
 ```
 
 ## File Structure
 
 ```
+
 PolicyDefinitions/
 ├── SwitchCraft.admx      # Policy definitions
 ├── en-US/
@@ -258,4 +264,5 @@ PolicyDefinitions/
 ├── de-DE/
 │   └── SwitchCraft.adml  # German strings
 └── README.md             # This file
+
 ```

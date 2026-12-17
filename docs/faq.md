@@ -113,11 +113,13 @@ When no installer type is detected, SwitchCraft runs the executable with common 
 **Minimum required**: `DeviceManagementApps.ReadWrite.All`
 
 This allows SwitchCraft to:
+
 - Upload Win32 apps
 - Create detection rules
 - Assign apps to groups
 
 **For Group Manager** (optional), you also need:
+
 - `Group.Read.All` or `Group.ReadWrite.All`
 - `User.Read.All`
 - `GroupMember.ReadWrite.All`
@@ -184,6 +186,7 @@ Yes! SwitchCraft can generate PowerShell scripts that use Winget on the target d
 ### Where does SwitchCraft store my data?
 
 SwitchCraft is designed to be as clean as possible. It stores data in:
+
 - **Registry**: User settings and preferences.
 - **AppData**: History and logs.
 - **Keyring**: API keys and secrets (encrypted via system).
@@ -194,6 +197,7 @@ See the [Installation Guide](/installation#data-storage-locations) for the full 
 ### What does "Factory Reset" do?
 
 The Factory Reset option in Settings is a **total wipe** of SwitchCraft data. It will:
+
 1. Delete all Registry keys in `HKCU\Software\FaserF\SwitchCraft`.
 2. Purge all secrets and API keys from the system keyring.
 3. Delete the history and logs folder.
