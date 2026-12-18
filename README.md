@@ -2,7 +2,7 @@
 # SwitchCraft
 
 <!-- ha-marketplace:exclude-start -->
-[![CI](https://github.com/FaserF/SwitchCraft/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/SwitchCraft/actions/workflows/ci.yml)
+[![CI](https://github.com/FaserF/SwitchCraft/actions/workflows/test.yml/badge.svg)](https://github.com/FaserF/SwitchCraft/actions/workflows/test.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/SwitchCraft?style=flat-square)](https://github.com/FaserF/SwitchCraft/releases)
 [![License](https://img.shields.io/github/license/FaserF/SwitchCraft.svg?style=flat-square)](LICENSE)
 [![Hermes Agent](https://img.shields.io/badge/managed_by-Hermes_Fleet_AI-blue.svg)](https://github.com/apps/faserf-hermes-agent)
