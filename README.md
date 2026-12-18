@@ -322,7 +322,7 @@ For a private web instance with backend capabilities, use Docker:
 
 ```bash
 git clone https://github.com/FaserF/SwitchCraft.git
-cd SwitchCraft
+cd repo
 ```
 <!-- readme:install-end -->
 
