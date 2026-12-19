@@ -1,4 +1,10 @@
 <!-- readme:header-start -->
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=3b82f6&height=200&section=header&text=SwitchCraft&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=SwitchCraft%20is%20your%20powerful%2C%20cross-platform%20tool%20designed%20to%20be%20a%20comprehensive%20packag...&descAlignY=68&descSize=18" alt="SwitchCraft Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
 # SwitchCraft
 
 <!-- ha-marketplace:exclude-start -->
@@ -6,13 +12,16 @@
 [![GitHub Release](https://img.shields.io/github/v/release/FaserF/SwitchCraft?style=flat-square)](https://github.com/FaserF/SwitchCraft/releases)
 [![License](https://img.shields.io/github/license/FaserF/SwitchCraft.svg?style=flat-square)](LICENSE)
 [![Hermes Agent](https://img.shields.io/badge/managed_by-Hermes_Fleet_AI-blue.svg)](https://github.com/apps/faserf-hermes-agent)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://switchcraft.fabiseitz.de)
 <!-- ha-marketplace:exclude-end -->
+
+SwitchCraft is your powerful, cross-platform tool designed to be a comprehensive packaging assistant for IT Professionals. It goes beyond simple switch identification to streamline your entire application packaging workflow.
 
 ## 🧭 Quick Links
 
 | | | | |
 | :--- | :--- | :--- | :--- |
-| [📖 Repository](https://github.com/FaserF/SwitchCraft) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/SwitchCraft/issues) |
+| [📖 Docs](https://switchcraft.fabiseitz.de) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/SwitchCraft/issues) |
 | [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
@@ -323,6 +332,7 @@ For a private web instance with backend capabilities, use Docker:
 ```bash
 git clone https://github.com/FaserF/SwitchCraft.git
 cd SwitchCraft
+pip install -e .
 ```
 <!-- readme:install-end -->
 
@@ -337,6 +347,8 @@ cd SwitchCraft
 [![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
 
 </div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
 <!-- readme:support-end -->
 
 <!-- readme:footer-start -->
