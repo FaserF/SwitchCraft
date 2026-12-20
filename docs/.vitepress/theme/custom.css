@@ -1,43 +1,75 @@
-/* Custom SwitchCraft Theme - Modern & Clean */
+/* Custom SwitchCraft Theme — FaserF Design System v5 (eco: switchcraft) */
+@import './vendor/faserf-tokens.css';
+@import './vendor/faserf-themes.css';
+@import './vendor/faserf-base.css';
 
-:root {
-  /* Brand Colors - Purple/Indigo Gradient */
-  --vp-c-brand-1: #6366f1;
-  --vp-c-brand-2: #8b5cf6;
-  --vp-c-brand-3: #a78bfa;
-  --vp-c-brand-soft: rgba(99, 102, 241, 0.14);
+:root,
+[data-faserf-eco="switchcraft"] {
+  /* SwitchCraft Orange Accent (oklch(0.60 0.18 30)) */
+  --faserf-accent-l: 0.6;
+  --faserf-accent-c: 0.18;
+  --faserf-accent-h: 30;
+  --faserf-accent: oklch(0.60 0.18 30);
+  --faserf-on-accent: oklch(0.08 0.01 30);
+  --faserf-accent-text: light-dark(oklch(0.44 0.16 30), oklch(0.76 0.15 30));
+  --faserf-focus-ring: light-dark(oklch(0.48 0.16 30), oklch(0.72 0.15 30));
+
+  /* Typography */
+  --vp-font-family-base: var(--faserf-font-sans);
+  --vp-font-family-mono: var(--faserf-font-mono);
+
+  /* Brand Colors mapped to v5 eco: switchcraft */
+  --vp-c-brand-1: var(--faserf-accent-text);
+  --vp-c-brand-2: var(--faserf-accent-hover);
+  --vp-c-brand-3: var(--faserf-accent-300);
+  --vp-c-brand-soft: var(--faserf-accent-soft);
 
   /* Hero gradient */
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
-  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(99, 102, 241, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+  --vp-home-hero-name-background: linear-gradient(
+    135deg,
+    var(--faserf-accent-500) 0%,
+    var(--faserf-accent-400) 50%,
+    var(--faserf-accent-300) 100%
+  );
+  --vp-home-hero-image-background-image: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--faserf-accent) 32%, transparent) 0%,
+    color-mix(in oklch, var(--faserf-accent-300) 26%, transparent) 100%
+  );
   --vp-home-hero-image-filter: blur(68px);
 }
 
-/* Dark mode adjustments */
+/* Dark mode adjustments synced with v5 dark surfaces */
 .dark {
-  --vp-c-brand-1: #818cf8;
-  --vp-c-brand-2: #a78bfa;
-  --vp-c-brand-3: #c4b5fd;
-  --vp-c-bg: #0f0f14;
-  --vp-c-bg-alt: #161621;
-  --vp-c-bg-elv: #1e1e2d;
-  --vp-c-bg-soft: #1e1e2d;
+  color-scheme: dark;
+  --vp-c-brand-1: var(--faserf-accent-300);
+  --vp-c-brand-2: var(--faserf-accent-hover);
+  --vp-c-brand-3: var(--faserf-accent-200);
+  --vp-c-bg: oklch(0.145 0.016 255);
+  --vp-c-bg-alt: oklch(0.17 0.017 255);
+  --vp-c-bg-elv: oklch(0.19 0.018 255);
+  --vp-c-bg-soft: oklch(0.23 0.020 255);
+  --vp-c-divider: oklch(1 0 0 / 0.12);
+  --vp-c-text-1: oklch(0.955 0.008 250);
+  --vp-c-text-2: oklch(0.73 0.022 255);
+  --vp-c-text-3: oklch(0.62 0.020 255);
 }
 
 /* Feature cards styling */
 .VPFeatures .VPFeature {
-  border-radius: 16px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: var(--faserf-radius-lg);
+  transition: transform var(--faserf-duration-base) var(--faserf-ease-emphasized),
+    box-shadow var(--faserf-duration-base) var(--faserf-ease-emphasized);
 }
 
 .VPFeatures .VPFeature:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 12px 40px color-mix(in oklch, var(--faserf-accent) 16%, transparent);
 }
 
 .dark .VPFeatures .VPFeature:hover {
-  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 12px 40px color-mix(in oklch, var(--faserf-accent) 26%, transparent);
 }
 
 /* Feature icons */
@@ -68,30 +100,30 @@
 
 /* Action buttons */
 .VPHero .action .VPButton {
-  border-radius: 12px;
+  border-radius: var(--faserf-radius-md);
   padding: 0.75rem 1.5rem;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: all var(--faserf-duration-base) var(--faserf-ease-emphasized);
 }
 
 .VPHero .action .VPButton.brand:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 8px 24px color-mix(in oklch, var(--faserf-accent) 40%, transparent);
 }
 
 /* Sidebar styling */
 .VPSidebar {
-  backdrop-filter: blur(12px);
+  backdrop-filter: var(--faserf-glass-blur);
   background-color: var(--vp-c-bg);
 }
 
 .dark .VPSidebar {
-  background: rgba(15, 15, 20, 0.9);
+  background: color-mix(in oklch, oklch(0.145 0.016 255) 90%, transparent);
 }
 
 /* Nav styling */
 .VPNav {
-  backdrop-filter: blur(12px);
+  backdrop-filter: var(--faserf-nav-blur);
   background-color: var(--vp-c-bg);
 }
 
@@ -105,13 +137,13 @@
 
 /* Code blocks */
 .vp-doc div[class*='language-'] {
-  border-radius: 12px;
+  border-radius: var(--faserf-radius-md);
   overflow: hidden;
 }
 
 /* Tables */
 .vp-doc table {
-  border-radius: 12px;
+  border-radius: var(--faserf-radius-md);
   overflow: hidden;
 }
 
@@ -121,7 +153,7 @@
 
 /* Custom tip boxes */
 .vp-doc .custom-block {
-  border-radius: 12px;
+  border-radius: var(--faserf-radius-md);
 }
 
 /* Smooth scroll */
@@ -141,12 +173,12 @@ html {
 
 /* Image styling in content */
 .vp-doc img {
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  border-radius: var(--faserf-radius-md);
+  box-shadow: var(--faserf-shadow-2);
 }
 
 .dark .vp-doc img {
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--faserf-shadow-3);
 }
 
 /* Responsive adjustments */

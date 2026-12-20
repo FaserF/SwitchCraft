@@ -32,7 +32,7 @@ readme:
   tagline: SwitchCraft is your powerful, cross-platform tool designed to be a comprehensive
     packaging assistant for IT Professionals. It goes beyond simple switch identification
     to streamline your entire application packaging workflow.
-  docs_url: https://switchcraft.fabiseitz.de
+  docs_url: https://github.com/apps/faserf-hermes-agent
   banner:
     mode: capsule
   quick_links: true

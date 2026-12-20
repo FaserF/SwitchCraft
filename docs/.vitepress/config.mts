@@ -12,7 +12,8 @@ export default defineConfig({
 
     head: [
         ['link', { rel: 'icon', href: (process.env.BASE_URL || '/') + 'favicon.ico' }],
-        ['meta', { name: 'theme-color', content: '#6366f1' }],
+        ['meta', { name: 'theme-color', content: '#d95f26' }],
+        ['script', {}, "document.documentElement.setAttribute('data-faserf-eco', 'switchcraft')"],
         ['meta', { name: 'og:type', content: 'website' }],
         ['meta', { name: 'og:title', content: 'SwitchCraft Documentation - The Ultimate Packaging Assistant' }],
         ['meta', { name: 'og:description', content: 'Streamline your IT packaging workflow with smart analysis, Intune integration, and AI assistance.' }],
