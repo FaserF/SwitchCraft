@@ -57,6 +57,8 @@ Get intelligent packaging advice from:
 - **Context Aware**: The AI knows which file you are analyzing and suggests specific fixes.
 
 ## 🎯 Supported Installer Types (Summary)
+
+| Installer Type | Detection Confidence |
 |---------------|---------------------|
 | **MSI Database** | 100% |
 | **NSIS** | 90% |
