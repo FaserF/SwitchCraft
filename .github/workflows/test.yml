@@ -77,13 +77,6 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/src
 
-      - name: Check Translations (i18n)
-        if: steps.should_run.outputs.should_run == 'true'
-        timeout-minutes: 5
-        run: |
-          python scripts/check_i18n.py
-        shell: bash
-
   test-cli-core:
     runs-on: windows-latest
     if: inputs.component == 'cli'

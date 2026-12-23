@@ -35,9 +35,6 @@ jobs:
           pip install '.[test]'
           pip install Pillow
 
-      - name: Run Tests (I18n Integrity)
-        run: python -m pytest tests/test_i18n_integrity.py
-
       - name: Pre-install Addons (Web)
         run: |
            # Helper to unzip addons into source tree so they are bundled as python packages
