@@ -47,7 +47,7 @@ Select-String "SSL module patched" docs/public/demo/web_entry.py
 
 After deployment, open the browser console. You should see:
 
-```
+```text
 DEBUG: WEB ENTRY RELOADED (Version 2026.1.6-FIXED-V3)
 DEBUG: SSL module patched successfully
 DEBUG: pyodide_http patched successfully
