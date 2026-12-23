@@ -61,7 +61,7 @@ jobs:
         if: steps.should_run.outputs.should_run == 'true'
         timeout-minutes: 20
         run: |
-          pytest tests/ -v --tb=short
+          pytest tests/ -v --tb=short --cov=switchcraft --cov-report=xml --cov-report=term-missing:skip-covered --cov-fail-under=70
         env:
           PYTHONPATH: ${{ github.workspace }}/src
           CI: true
