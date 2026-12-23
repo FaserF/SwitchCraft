@@ -947,7 +947,7 @@ class ModernWingetView(ft.Row, ViewMixin):
                         )
                     except Exception as n_ex:
                         logger.warning(f"Failed to trigger Winget download notification: {n_ex}")
-                    # TODO: Maybe auto-switch to Analyzer?
+                    # Keep user on Winget view after download; notification includes destination folder link.
                 else:
                     self._show_snack(i18n.get("msg_no_groups_found") or "Download success but no installer found?", "ORANGE")
 

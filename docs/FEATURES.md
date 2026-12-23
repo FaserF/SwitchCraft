@@ -56,7 +56,7 @@ Get intelligent packaging advice from:
 - **OpenAI / Gemini**: Cloud-based assistance for complex scenarios.
 - **Context Aware**: The AI knows which file you are analyzing and suggests specific fixes.
 
-## 🎯 Supported Installer Types
+## 🎯 Supported Installer Types (Summary)
 
 | Installer Type | Detection Confidence |
 |---------------|---------------------|

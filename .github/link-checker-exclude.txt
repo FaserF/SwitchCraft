@@ -1,0 +1,9 @@
+# Astro Starlight / docs site root-relative links resolved at site build time
+^/docs/
+^/installation($|#)
+^/INTUNE_SETUP($|#)
+^/WINGET($|#)
+^/SECURITY($|#)
+^/FEATURES($|#)
+^/building($|#)
+^/screenshots/
