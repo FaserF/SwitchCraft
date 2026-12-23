@@ -30,7 +30,7 @@ A valid addon ZIP must contain a top-level folder matching `switchcraft_<name>` 
 
 **Example Structure:**
 
-```
+```text
 my_addon.zip
 └── switchcraft_myfeature/
     ├── __init__.py      # Required: Entry point

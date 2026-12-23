@@ -98,7 +98,7 @@ python -m switchcraft.cli
 
 ## Project Structure
 
-```
+```text
 SwitchCraft/
 ├── src/
 │   └── switchcraft/

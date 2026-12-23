@@ -26,22 +26,6 @@ SwitchCraft is your powerful, cross-platform tool designed to be a comprehensive
 <!-- readme:header-end -->
 
 <!-- readme:custom-start -->
-<!-- readme:header-start -->
-
-## Overview
-
-<!-- ha-marketplace:exclude-start -->
-<!-- ha-marketplace:exclude-end -->
-
-## 🧭 Quick Links
-
-| | | | |
-| :--- | :--- | :--- | :--- |
-| [📖 Repository](https://github.com/FaserF/SwitchCraft) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/SwitchCraft/issues) |
-| [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
-<!-- readme:header-end -->
-
-<!-- readme:custom-start -->
 <img src="https://github.com/FaserF/SwitchCraft/raw/main/docs/public/screenshots/switchcraft_logo_with_Text.png" width="200" alt="SwitchCraft Logo">
 
 **SwitchCraft is your comprehensive packaging assistant for IT Professionals. It goes beyond simple switch identification to streamline your entire application packaging workflow.**

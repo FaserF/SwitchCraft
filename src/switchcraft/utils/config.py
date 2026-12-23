@@ -349,21 +349,42 @@ class JsonFileBackend(ConfigBackend):
         self._save()
 
     def get_secure_value(self, value_name: str) -> str | None:
-        # JSON is not secure for secrets unless encrypted, but for server-side
-        # protected by ACLs it's often acceptable or we use a separate vault.
-        # Here we just prefix to obscure.
+        """Retrieve a sensitive value from env override, OS keyring (if available), or JSON fallback."""
+        import os
+
+        env_val = os.environ.get(f"SWITCHCRAFT_SECRET_{value_name.upper()}")
+        if env_val is not None:
+            return env_val
+        try:
+            import keyring  # type: ignore[import-not-found]
+
+            kr_val = keyring.get_password("switchcraft", value_name)
+            if kr_val is not None:
+                return kr_val
+        except Exception as exc:  # noqa: BLE001 - optional dependency fallback
+            logger.debug("OS keyring unavailable for reading %s: %s", value_name, exc)
         logger.warning(f"Retrieving 'SECURE_{value_name}' from plaintext JSON storage.")
         return self.get_value(f"SECURE_{value_name}")
 
     def set_secure_value(self, value_name: str, value: str):
-        """
-        Stores a sensitive value in the config.
-        TODO: Integrate with a production-grade vault (e.g. HashiCorp Vault / AWS Secrets Manager).
-        """
-        logger.warning(f"Storing 'SECURE_{value_name}' in plaintext JSON storage. Use a proper vault for production.")
+        """Store a sensitive value via OS keyring when available, else fallback to prefixed JSON storage."""
+        try:
+            import keyring  # type: ignore[import-not-found]
+
+            keyring.set_password("switchcraft", value_name, value)
+            return
+        except Exception as exc:  # noqa: BLE001 - optional dependency fallback
+            logger.debug("OS keyring unavailable for storing %s: %s", value_name, exc)
+        logger.warning(f"Storing 'SECURE_{value_name}' in plaintext JSON storage. Install 'keyring' or set SWITCHCRAFT_SECRET_{value_name.upper()} for vault-backed storage.")
         self.set_value(f"SECURE_{value_name}", value)
 
     def delete_secure_value(self, value_name: str):
+        try:
+            import keyring  # type: ignore[import-not-found]
+
+            keyring.delete_password("switchcraft", value_name)
+        except Exception as exc:  # noqa: BLE001 - optional dependency or missing entry
+            logger.debug("OS keyring delete skipped for %s: %s", value_name, exc)
         key = f"SECURE_{value_name}"
         if key in self._cache:
             del self._cache[key]

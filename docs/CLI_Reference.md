@@ -840,4 +840,4 @@ switchcraft library info C:\Packages\app.intunewin --json
 
 ## REPORTING BUGS
 
-Report bugs at: https://github.com/FaserF/SwitchCraft/issues
+Report bugs at: <https://github.com/FaserF/SwitchCraft/issues>
