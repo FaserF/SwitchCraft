@@ -25,6 +25,14 @@ SwitchCraft is your powerful, cross-platform tool designed to be a comprehensive
 | [🛡️ Security](SECURITY.md) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
 <!-- readme:header-end -->
 
+<!-- readme:docs-start -->
+## 📖 Website, Live Demo & Documentation
+
+> Explore the website & interactive documentation at **[https://switchcraft.fabiseitz.de](https://switchcraft.fabiseitz.de)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+
+[🚀 Live Demo](https://switchcraft.fabiseitz.de/demo/)
+<!-- readme:docs-end -->
+
 <!-- readme:custom-start -->
 <img src="https://github.com/FaserF/SwitchCraft/raw/main/docs/public/screenshots/switchcraft_logo_with_Text.png" width="200" alt="SwitchCraft Logo">
 
