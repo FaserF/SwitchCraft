@@ -1,4 +1,8 @@
 <!-- readme:header-start -->
+> **ARCHIVED / MIGRATED:** SwitchCraft has been rewritten from scratch and integrated as an opt-in native Virtual App plugin (`switchcraft`, Web PWA + Windows Desktop `.exe`) inside **[`FaserF/smarthome-launcher`](https://github.com/FaserF/smarthome-launcher)** with shared Python/Windows cores in **[`FaserF/repo-template`](https://github.com/FaserF/repo-template)** (`packages/faserf-packaging-core` & `desktop-windows-core`).
+>
+> **Plugin Documentation:** https://faserf.github.io/smarthome-launcher/docs/plugins/switchcraft/
+
 <!-- ha-marketplace:exclude-start -->
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=3b82f6&height=200&section=header&text=SwitchCraft&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=SwitchCraft%20is%20your%20powerful%2C%20cross-platform%20tool%20designed%20to%20be%20a%20comprehensive%20packag...&descAlignY=68&descSize=18" alt="SwitchCraft Banner" width="100%">
